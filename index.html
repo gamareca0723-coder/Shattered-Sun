@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跑团视觉小说原型</title>
+<meta name="claude:search" content="A clickable prototype of a visual-novel style tabletop RPG web game. It runs from the start menu through an opening quote, a chat-style prologue dialogue with choices, and a character resume form with stat allocation and a signature. The title screen shows the gold title Shattered Sun over drifting gold flux lines and a gold wave. Grey wireframe look elsewhere, on a 1920 by 1080 stage that scales to the window.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. 开始界面 -->
+  <section id="s-menu" class="screen on">
+    <img id="wave" src="img/wave.png" alt="">
+    <h1 class="title"><span class="t1">SHATTERED</span><span class="t2">SUN</span></h1>
+    <nav class="menu">
+      <button type="button" data-act="new">新游戏</button>
+      <button type="button" data-act="continue">继续游戏</button>
+      <button type="button" data-act="set">设置</button>
+      <button type="button" data-act="ach">成就</button>
+    </nav>
+    <p id="toast"></p>
+  </section>
+
+  <!-- 2. 引言 -->
+  <section id="s-quote" class="screen">
+    <div class="quote">
+      <blockquote id="q-text">"So act as to treat humanity, whether in thine own person or in that of<br>any other, in every case as an end withal, never as means only."</blockquote>
+      <p id="q-cite">— Immanuel Kant, Groundwork of the Metaphysic of Morals, 1785</p>
+    </div>
+  </section>
+
+  <!-- 3. 序章对话 -->
+  <section id="s-pro" class="screen">
+    <div class="col">
+      <div id="banner"></div>
+      <div id="fade"></div>
+      <div id="chat"></div>
+    </div>
+    <p id="hint">点击屏幕继续</p>
+  </section>
+
+  <!-- 4. 简历（叠在序章上面） -->
+  <section id="s-resume" class="screen">
+    <form id="paper" novalidate>
+      <fieldset id="fs">
+        <header class="doc-head">
+          <h2 class="doc-title">HOUSEHOLD REGISTRATION OFFICE</h2>
+          <p class="doc-sub">RESUME FORM</p>
+        </header>
+        <div class="top">
+          <div id="photo" data-info="photo"><span class="ph-label"></span><img class="layer body" alt=""><img class="layer robe" alt=""></div>
+          <div class="fields">
+            <h3 class="sec">个人信息</h3>
+            <div class="grid2">
+              <label class="field" data-info="name"><span class="lab">姓名</span><input id="f-name" maxlength="12" autocomplete="off"></label>
+              <label class="field" data-info="race"><span class="lab">种族</span><select id="f-race" class="sel"></select></label>
+              <label class="field" data-info="major"><span class="lab">主修专业</span><select id="f-major" class="sel"></select></label>
+              <label class="field" data-info="cert"><span class="lab">二级法术凭证</span><select id="f-cert" class="sel"></select></label>
+            </div>
+          </div>
+        </div>
+        <div class="mid">
+          <div id="info"></div>
+          <div id="stats" class="stats"></div>
+        </div>
+        <div class="review">
+          <h3 class="sec small">审核意见（由当局填写）</h3>
+          <div class="lines"><i></i><i></i><i></i><i></i><i></i><i class="short"></i></div>
+          <img id="stamp" src="img/stamp.png" alt="户籍局印章">
+          <div class="sign-row">
+            <p id="err" role="alert"></p>
+            <button type="button" id="sign"><span class="ph">此处签字</span><span class="ink"></span></button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <!-- 5. 原型结束 -->
+  <section id="s-end" class="screen">
+    <div class="end">
+      <h2>原型到这里结束</h2>
+      <p class="sub">下一步：安全屋 教学 1</p>
+      <dl id="sum"></dl>
+      <button type="button" class="cta" id="again">重新开始</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/main.js"></script>
+<script src="js/flux.js"></script>
+</body>
+</html>
